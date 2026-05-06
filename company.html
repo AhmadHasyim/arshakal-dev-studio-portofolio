@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PT. Contoh - Solusi Konstruksi & Properti Terpercaya</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #1e3a5f;
+        --secondary: #2c5282;
+        --accent: #3182ce;
+        --light: #f7fafc;
+        --dark: #1a202c;
+        --success: #38a169;
+        --text: #2d3748;
+        --gray: #718096;
+      }
+
+      body {
+        font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        color: var(--text);
+      }
+
+      /* Scroll Animation */
+      .fade-in {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: all 0.8s ease-out;
+      }
+
+      .fade-in.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s;
+      }
+
+      .nav-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        text-decoration: none;
+      }
+
+      .logo-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .logo-text {
+        font-size: 1.25rem;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text);
+        font-weight: 500;
+        transition: color 0.3s;
+        position: relative;
+      }
+
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+
+      .nav-links a::after {
+        content: "";
+        position: absolute;
+        bottom: -5px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent);
+        transition: width 0.3s;
+      }
+
+      .nav-links a:hover::after {
+        width: 100%;
+      }
+
+      .nav-cta {
+        background: var(--primary);
+        color: white;
+        padding: 0.5rem 1.5rem;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+      }
+
+      .nav-cta:hover {
+        background: var(--secondary);
+        transform: translateY(-2px);
+      }
+
+      /* Hero Section */
+      .hero {
+        margin-top: 70px;
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 50%,
+          var(--accent) 100%
+        );
+        color: white;
+        padding: 6rem 2rem 4rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -10%;
+        width: 600px;
+        height: 600px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 50%;
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        bottom: -30%;
+        left: -5%;
+        width: 400px;
+        height: 400px;
+        background: rgba(255, 255, 255, 0.03);
+        border-radius: 50%;
+      }
+
+      .hero-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-content h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        margin-bottom: 1.5rem;
+        line-height: 1.2;
+      }
+
+      .hero-content .highlight {
+        color: #90cdf4;
+      }
+
+      .hero-content p {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+        line-height: 1.8;
+      }
+
+      .hero-buttons {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .btn {
+        padding: 1rem 2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-white {
+        background: white;
+        color: var(--primary);
+      }
+
+      .btn-white:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-outline {
+        background: transparent;
+        color: white;
+        border: 2px solid rgba(255, 255, 255, 0.5);
+      }
+
+      .btn-outline:hover {
+        background: white;
+        color: var(--primary);
+        border-color: white;
+      }
+
+      .hero-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+
+      .hero-stat {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 1.5rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+      }
+
+      .hero-stat h3 {
+        font-size: 2rem;
+        font-weight: 800;
+        margin-bottom: 0.25rem;
+      }
+
+      .hero-stat p {
+        font-size: 0.875rem;
+        opacity: 0.8;
+        margin: 0;
+      }
+
+      .hero-visual {
+        position: relative;
+      }
+
+      .hero-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+        transform: rotate(3deg);
+        transition: transform 0.3s;
+      }
+
+      .hero-card:hover {
+        transform: rotate(0deg) translateY(-10px);
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .card-avatar {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+      }
+
+      .card-info h4 {
+        color: var(--dark);
+        font-size: 1rem;
+      }
+
+      .card-info p {
+        color: var(--gray);
+        font-size: 0.875rem;
+        margin: 0;
+      }
+
+      .card-body {
+        color: var(--text);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      .card-tags {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+      }
+
+      .card-tag {
+        background: #ebf8ff;
+        color: var(--accent);
+        padding: 0.25rem 0.75rem;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      /* Clients Section */
+      .clients {
+        background: white;
+        padding: 3rem 2rem;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .clients-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .clients p {
+        color: var(--gray);
+        font-size: 0.875rem;
+        margin-bottom: 2rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+      }
+
+      .clients-logos {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 3rem;
+        flex-wrap: wrap;
+      }
+
+      .client-logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #cbd5e0;
+        transition: color 0.3s;
+      }
+
+      .client-logo:hover {
+        color: var(--gray);
+      }
+
+      /* Services Section */
+      .services {
+        background: var(--light);
+        padding: 5rem 2rem;
+      }
+
+      .section-header {
+        max-width: 1200px;
+        margin: 0 auto 3rem;
+        text-align: center;
+      }
+
+      .section-header h2 {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 1rem;
+      }
+
+      .section-header p {
+        color: var(--gray);
+        font-size: 1.125rem;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+
+      .services-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+      }
+
+      .service-card {
+        background: white;
+        padding: 2.5rem;
+        border-radius: 16px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s;
+        border: 1px solid transparent;
+      }
+
+      .service-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        border-color: var(--accent);
+      }
+
+      .service-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, #ebf8ff, #bee3f8);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .service-card h3 {
+        color: var(--primary);
+        font-size: 1.25rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .service-card p {
+        color: var(--gray);
+        font-size: 0.95rem;
+        line-height: 1.7;
+      }
+
+      /* About Section */
+      .about {
+        background: white;
+        padding: 5rem 2rem;
+      }
+
+      .about-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+      }
+
+      .about-images {
+        position: relative;
+      }
+
+      .about-img-main {
+        width: 100%;
+        height: 400px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 4rem;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .about-img-sub {
+        position: absolute;
+        bottom: -30px;
+        right: -30px;
+        width: 200px;
+        height: 200px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 3rem;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        border: 5px solid white;
+      }
+
+      .about-content h2 {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 1.5rem;
+      }
+
+      .about-content p {
+        color: var(--gray);
+        font-size: 1.1rem;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+      }
+
+      .about-features {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+
+      .about-feature {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .about-feature span {
+        color: var(--success);
+        font-size: 1.25rem;
+      }
+
+      .about-feature p {
+        margin: 0;
+        color: var(--text);
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      /* Projects Section */
+      .projects {
+        background: var(--light);
+        padding: 5rem 2rem;
+      }
+
+      .projects-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+      }
+
+      .project-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s;
+      }
+
+      .project-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+
+      .project-image {
+        height: 250px;
+        background-size: cover;
+        background-position: center;
+        position: relative;
+      }
+
+      .project-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+        display: flex;
+        align-items: flex-end;
+        padding: 1.5rem;
+      }
+
+      .project-tag {
+        background: var(--accent);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      .project-content {
+        padding: 1.5rem;
+      }
+
+      .project-content h3 {
+        color: var(--primary);
+        font-size: 1.25rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .project-content p {
+        color: var(--gray);
+        font-size: 0.95rem;
+        line-height: 1.6;
+      }
+
+      /* Testimonials */
+      .testimonials {
+        background: white;
+        padding: 5rem 2rem;
+      }
+
+      .testimonials-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+      }
+
+      .testimonial-card {
+        background: var(--light);
+        padding: 2rem;
+        border-radius: 16px;
+        position: relative;
+      }
+
+      .testimonial-card::before {
+        content: '"';
+        position: absolute;
+        top: 1rem;
+        right: 1.5rem;
+        font-size: 4rem;
+        color: var(--accent);
+        opacity: 0.2;
+        font-family: serif;
+      }
+
+      .testimonial-text {
+        color: var(--text);
+        font-size: 1rem;
+        line-height: 1.8;
+        margin-bottom: 1.5rem;
+        font-style: italic;
+      }
+
+      .testimonial-author {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .author-avatar {
+        width: 50px;
+        height: 50px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+      }
+
+      .author-info h4 {
+        color: var(--primary);
+        font-size: 1rem;
+      }
+
+      .author-info p {
+        color: var(--gray);
+        font-size: 0.875rem;
+      }
+
+      /* CTA Section */
+      .cta {
+        background: linear-gradient(
+          135deg,
+          var(--primary) 0%,
+          var(--secondary) 100%
+        );
+        color: white;
+        padding: 5rem 2rem;
+        text-align: center;
+      }
+
+      .cta-container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
+
+      .cta h2 {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .cta p {
+        font-size: 1.25rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--dark);
+        color: white;
+        padding: 3rem 2rem 2rem;
+      }
+
+      .footer-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 3rem;
+      }
+
+      .footer-brand h3 {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+      }
+
+      .footer-brand p {
+        color: #a0aec0;
+        line-height: 1.7;
+        font-size: 0.95rem;
+      }
+
+      .footer-links h4 {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+        color: #e2e8f0;
+      }
+
+      .footer-links ul {
+        list-style: none;
+      }
+
+      .footer-links li {
+        margin-bottom: 0.75rem;
+      }
+
+      .footer-links a {
+        color: #a0aec0;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-size: 0.95rem;
+      }
+
+      .footer-links a:hover {
+        color: white;
+      }
+
+      .footer-bottom {
+        max-width: 1200px;
+        margin: 3rem auto 0;
+        padding-top: 2rem;
+        border-top: 1px solid #2d3748;
+        text-align: center;
+        color: #718096;
+        font-size: 0.875rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .hero-container,
+        .about-container {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-content h1 {
+          font-size: 2.5rem;
+        }
+
+        .hero-stats {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .footer-container {
+          grid-template-columns: 1fr;
+          gap: 2rem;
+        }
+
+        .about-img-sub {
+          display: none;
+        }
+      }
+
+      /* Smooth Scroll */
+      html {
+        scroll-behavior: smooth;
+      }
+    </style>
+    <base target="_blank" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav id="navbar">
+      <div class="nav-container">
+        <a href="#" class="logo">
+          <div class="logo-icon">C</div>
+          <span class="logo-text">Contoh</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#home">Beranda</a></li>
+          <li><a href="#services">Layanan</a></li>
+          <li><a href="#about">Tentang</a></li>
+          <li><a href="#projects">Proyek</a></li>
+          <li><a href="#testimonials">Testimoni</a></li>
+        </ul>
+        <a href="#contact" class="nav-cta">Hubungi Kami</a>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-container">
+        <div class="hero-content">
+          <h1>
+            Membangun Masa Depan<br />dengan
+            <span class="highlight">Konstruksi Berkualitas</span>
+          </h1>
+          <p>
+            PT. Contoh adalah perusahaan konstruksi dan properti terpercaya
+            dengan pengalaman lebih dari 15 tahun. Kami menghadirkan solusi
+            bangunan yang inovatif, aman, dan berkelanjutan.
+          </p>
+          <div class="hero-buttons">
+            <a href="#projects" class="btn btn-white"> Lihat Proyek Kami → </a>
+            <a href="#contact" class="btn btn-outline">
+              📞 Konsultasi Gratis
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat">
+              <h3>250+</h3>
+              <p>Proyek Selesai</p>
+            </div>
+            <div class="hero-stat">
+              <h3>15</h3>
+              <p>Tahun Pengalaman</p>
+            </div>
+            <div class="hero-stat">
+              <h3>98%</h3>
+              <p>Kepuasan Klien</p>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card">
+            <div class="card-header">
+              <div class="card-avatar">A</div>
+              <div class="card-info">
+                <h4>Fulan</h4>
+                <p>Project Manager</p>
+              </div>
+            </div>
+            <div class="card-body">
+              <p>
+                <strong>Proyek Terbaru:</strong> Pembangunan Gedung Perkantoran
+              </p>
+              <div class="card-tags">
+                <span class="card-tag">On Progress</span>
+                <span class="card-tag">85% Complete</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clients Section -->
+    <section class="clients">
+      <div class="clients-container">
+        <p>Dipercaya oleh Perusahaan Terkemuka</p>
+        <div class="clients-logos">
+          <div class="client-logo">🏢 Maju Selalu</div>
+          <div class="client-logo">🏗️ Sukses Selalu</div>
+          <div class="client-logo">🏛️ Jaya Selalu</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+      <div class="section-header fade-in">
+        <h2>Layanan Kami</h2>
+        <p>
+          Solusi lengkap untuk kebutuhan konstruksi dan properti Anda dengan
+          standar internasional
+        </p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <div class="service-icon">🏗️</div>
+          <h3>Konstruksi Gedung</h3>
+          <p>
+            Pembangunan gedung perkantoran, komersial, dan industrial dengan
+            desain modern dan struktur yang kuat.
+          </p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">🏠</div>
+          <h3>Properti Residensial</h3>
+          <p>
+            Perumahan, apartemen, dan cluster hunian dengan konsep green living
+            dan fasilitas lengkap.
+          </p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">🛣️</div>
+          <h3>Infrastruktur</h3>
+          <p>
+            Pembangunan jalan, jembatan, dan infrastruktur publik dengan
+            teknologi terkini.
+          </p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">🎨</div>
+          <h3>Desain & Perencanaan</h3>
+          <p>
+            Jasa arsitektur, interior design, dan perencanaan struktur oleh tim
+            profesional berlisensi.
+          </p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">🔧</div>
+          <h3>Renovasi & Restorasi</h3>
+          <p>
+            Layanan renovasi bangunan lama dan restorasi struktur dengan
+            pendekatan yang hemat biaya.
+          </p>
+        </div>
+        <div class="service-card fade-in">
+          <div class="service-icon">📋</div>
+          <h3>Manajemen Proyek</h3>
+          <p>
+            End-to-end project management dari perencanaan hingga serah terima
+            dengan sistem tracking real-time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <div class="about-container">
+        <div class="about-images fade-in">
+          <div class="about-img-main">🏗️</div>
+          <div class="about-img-sub">15+</div>
+        </div>
+        <div class="about-content fade-in">
+          <h2>Mengapa Memilih PT. Contoh?</h2>
+          <p>
+            Didirikan pada tahun 2009, PT. Contoh telah berkembang menjadi salah
+            satu perusahaan konstruksi terdepan di Indonesia. Kami menggabungkan
+            teknologi modern dengan keahlian tradisional untuk menghasilkan
+            karya yang berkualitas.
+          </p>
+          <p>
+            Setiap proyek kami dikerjakan dengan komitmen penuh terhadap
+            keselamatan, keberlanjutan, dan kepuasan klien. Tim kami terdiri
+            dari profesional berpengalaman yang siap mewujudkan visi Anda.
+          </p>
+          <div class="about-features">
+            <div class="about-feature">
+              <span>✓</span>
+              <p>Sertifikasi ISO 9001</p>
+            </div>
+            <div class="about-feature">
+              <span>✓</span>
+              <p>Tim Profesional</p>
+            </div>
+            <div class="about-feature">
+              <span>✓</span>
+              <p>Garansi 5 Tahun</p>
+            </div>
+            <div class="about-feature">
+              <span>✓</span>
+              <p>Harga Kompetitif</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects" id="projects">
+      <div class="section-header fade-in">
+        <h2>Proyek Terbaru Kami</h2>
+        <p>
+          Portofolio karya yang menunjukkan komitmen kami terhadap kualitas dan
+          inovasi
+        </p>
+      </div>
+      <div class="projects-grid">
+        <div class="project-card fade-in">
+          <div
+            class="project-image"
+            style="
+              background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            "
+          >
+            <div class="project-overlay">
+              <span class="project-tag">Gedung Perkantoran</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3>Menara Business Center</h3>
+            <p>Gedung perkantoran.</p>
+          </div>
+        </div>
+        <div class="project-card fade-in">
+          <div
+            class="project-image"
+            style="
+              background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            "
+          >
+            <div class="project-overlay">
+              <span class="project-tag">Perumahan</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3>Perumahan Residence</h3>
+            <p>
+              Cluster perumahan elite dengan 150 unit hunian, taman seluas 2
+              hektar, dan fasilitas clubhouse.
+            </p>
+          </div>
+        </div>
+        <div class="project-card fade-in">
+          <div
+            class="project-image"
+            style="
+              background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            "
+          >
+            <div class="project-overlay">
+              <span class="project-tag">Infrastruktur</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <h3>Jembatan Harmoni</h3>
+            <p>
+              Pembangunan jembatan sepanjang 500 meter dengan teknologi
+              cable-stayed untuk peningkatan aksesibilitas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+      <div class="section-header fade-in">
+        <h2>Apa Kata Klien Kami</h2>
+        <p>
+          Testimoni dari para klien yang telah mempercayakan proyek mereka
+          kepada kami
+        </p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card fade-in">
+          <p class="testimonial-text">
+            PT. Contoh memberikan pelayanan yang luar biasa. Gedung perkantoran
+            kami selesai tepat waktu dengan kualitas yang melebihi ekspektasi.
+            Tim mereka sangat profesional dan responsif.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">BS</div>
+            <div class="author-info">
+              <h4>Fulan</h4>
+              <p>CEO, PT. Maju Selalu</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <p class="testimonial-text">
+            Kami sangat puas dengan hasil renovasi kantor kami. Prosesnya
+            transparan, biaya sesuai anggaran, dan hasil akhirnya sangat
+            memuaskan. Highly recommended!
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">SR</div>
+            <div class="author-info">
+              <h4>Fulan</h4>
+              <p>Director, Selalu Jaya</p>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card fade-in">
+          <p class="testimonial-text">
+            Manajemen proyek yang sangat baik. Setiap tahapan dilaporkan dengan
+            jelas dan kami selalu mendapat update real-time. Ini adalah partner
+            konstruksi yang ideal.
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">DH</div>
+            <div class="author-info">
+              <h4>Fulan</h4>
+              <p>Project Lead, PT. Sukses Selalu</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+      <div class="cta-container">
+        <h2>Siap Memulai Proyek Anda?</h2>
+        <p>
+          Hubungi kami sekarang untuk konsultasi gratis dan estimasi biaya
+          proyek Anda. Tim kami siap membantu mewujudkan visi Anda.
+        </p>
+        <div class="hero-buttons" style="justify-content: center">
+          <a href="tel:+62211234567" class="btn btn-white">
+            📞 (021) 1234-5678
+          </a>
+          <a href="mailto:info@majujaya.co.id" class="btn btn-outline">
+            ✉️ info@contoh.co.id
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-container">
+        <div class="footer-brand">
+          <h3>PT. Maju Jaya</h3>
+          <p>
+            Perusahaan konstruksi dan properti terpercaya dengan pengalaman
+            lebih dari 15 tahun. Kami berkomitmen untuk menghadirkan solusi
+            bangunan berkualitas tinggi.
+          </p>
+        </div>
+        <div class="footer-links">
+          <h4>Layanan</h4>
+          <ul>
+            <li><a href="#">Konstruksi Gedung</a></li>
+            <li><a href="#">Properti Residensial</a></li>
+            <li><a href="#">Infrastruktur</a></li>
+            <li><a href="#">Desain & Perencanaan</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Perusahaan</h4>
+          <ul>
+            <li><a href="#">Tentang Kami</a></li>
+            <li><a href="#">Tim Kami</a></li>
+            <li><a href="#">Karir</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Kontak</h4>
+          <ul>
+            <li><a href="#">Jl. Contoh No. 123</a></li>
+            <li><a href="#">Jakarta, 10220</a></li>
+            <li><a href="tel:+62211234567">(021) 1234-5678</a></li>
+            <li>
+              <a href="mailto:info@contoh.co.id">info@contoh.co.id</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>2026 PT. Contoh. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <script>
+      // Navbar scroll effect
+      window.addEventListener("scroll", function () {
+        const navbar = document.getElementById("navbar");
+        if (window.scrollY > 50) {
+          navbar.style.boxShadow = "0 4px 20px rgba(0,0,0,0.1)";
+        } else {
+          navbar.style.boxShadow = "0 2px 10px rgba(0,0,0,0.1)";
+        }
+      });
+
+      // Fade in animation on scroll
+      const observerOptions = {
+        threshold: 0.1,
+        rootMargin: "0px 0px -50px 0px",
+      };
+
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll(".fade-in").forEach((el) => {
+        observer.observe(el);
+      });
+
+      // Counter animation for stats
+      function animateCounter(element, target, duration = 2000) {
+        let start = 0;
+        const increment = target / (duration / 16);
+
+        function updateCounter() {
+          start += increment;
+          if (start < target) {
+            element.textContent = Math.floor(start) + "+";
+            requestAnimationFrame(updateCounter);
+          } else {
+            element.textContent = target + "+";
+          }
+        }
+        updateCounter();
+      }
+
+      // Trigger counter animation when hero is visible
+      const heroObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const counters = document.querySelectorAll(".hero-stat h3");
+              counters.forEach((counter, index) => {
+                const targets = [250, 15, 98];
+                setTimeout(() => {
+                  animateCounter(counter, targets[index]);
+                }, index * 200);
+              });
+              heroObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      document.querySelector(".hero").forEach
+        ? document
+            .querySelectorAll(".hero")
+            .forEach((h) => heroObserver.observe(h))
+        : heroObserver.observe(document.querySelector(".hero"));
+    </script>
+  </body>
+</html>

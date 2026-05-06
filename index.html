@@ -1,0 +1,1701 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>
+      Arshakal Dev Studio | Enterprise Web Development & Digital Solutions
+    </title>
+    <!-- Font Awesome 6 -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+    />
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #0f2b3d;
+        --primary-dark: #0a1f2c;
+        --secondary: #2c5f6e;
+        --accent: #00b4d8;
+        --accent-glow: #00b4d880;
+        --light: #f8fafc;
+        --dark: #0f172a;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --purple: #8b5cf6;
+        --gradient-1: linear-gradient(135deg, #0f2b3d 0%, #1a4a5f 100%);
+        --gradient-2: linear-gradient(135deg, #1a4a5f 0%, #2c5f6e 100%);
+        --gradient-accent: linear-gradient(135deg, #00b4d8, #0096c7);
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        line-height: 1.6;
+        color: var(--dark);
+        background: var(--light);
+        scroll-behavior: smooth;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4,
+      .logo,
+      .btn {
+        font-family: "Space Grotesk", sans-serif;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #e2e8f0;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--accent);
+        border-radius: 10px;
+      }
+
+      /* Navigation */
+      nav {
+        position: fixed;
+        top: 0;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        z-index: 1000;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .nav-container {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.6rem;
+        font-weight: 800;
+        background: var(--gradient-1);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        z-index: 1001;
+      }
+      .logo i {
+        background: none;
+        -webkit-background-clip: unset;
+        color: var(--accent);
+        font-size: 1.8rem;
+      }
+
+      /* Desktop Navigation */
+      .nav-links {
+        display: flex;
+        gap: 2rem;
+        list-style: none;
+        align-items: center;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 500;
+        transition: color 0.3s;
+        position: relative;
+      }
+      .nav-links a:after {
+        content: "";
+        position: absolute;
+        bottom: -6px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--accent);
+        transition: 0.25s;
+        border-radius: 4px;
+      }
+      .nav-links a:hover:after {
+        width: 100%;
+      }
+      .nav-links a:hover {
+        color: var(--accent);
+      }
+      .btn-nav {
+        background: var(--gradient-accent);
+        padding: 8px 24px;
+        border-radius: 40px;
+        color: white !important;
+      }
+      .btn-nav:after {
+        display: none;
+      }
+      .btn-nav:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(0, 180, 216, 0.4);
+      }
+
+      /* Mobile Menu Button (Hamburger) */
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        justify-content: space-between;
+        width: 30px;
+        height: 22px;
+        cursor: pointer;
+        z-index: 1001;
+        position: relative;
+      }
+      .menu-toggle span {
+        display: block;
+        width: 100%;
+        height: 3px;
+        background: var(--primary);
+        border-radius: 3px;
+        transition: all 0.3s ease;
+      }
+      .menu-toggle.active span:nth-child(1) {
+        transform: rotate(45deg) translate(8px, 6px);
+      }
+      .menu-toggle.active span:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(8px, -6px);
+      }
+
+      /* Mobile Navigation Overlay */
+      .mobile-nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        max-width: 320px;
+        height: 100vh;
+        background: white;
+        box-shadow: -5px 0 25px rgba(0, 0, 0, 0.1);
+        z-index: 999;
+        transition: right 0.3s ease;
+        padding: 80px 2rem 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .mobile-nav.active {
+        right: 0;
+      }
+      .mobile-nav a {
+        text-decoration: none;
+        color: var(--dark);
+        font-weight: 600;
+        font-size: 1.1rem;
+        padding: 12px 0;
+        border-bottom: 1px solid #e2e8f0;
+        transition: color 0.2s;
+      }
+      .mobile-nav a:hover {
+        color: var(--accent);
+      }
+      .mobile-nav .btn-nav-mobile {
+        background: var(--gradient-accent);
+        color: white !important;
+        text-align: center;
+        border-radius: 40px;
+        margin-top: 1rem;
+        border-bottom: none;
+      }
+      .mobile-nav .btn-nav-mobile:hover {
+        transform: translateY(-2px);
+      }
+
+      /* Overlay Background */
+      .nav-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 998;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+      }
+      .nav-overlay.active {
+        opacity: 1;
+        visibility: visible;
+      }
+
+      /* Hero Section */
+      .hero {
+        margin-top: 70px;
+        background: var(--gradient-1);
+        color: white;
+        padding: 5rem 2rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle fill="rgba(255,255,255,0.03)" cx="20" cy="20" r="40"/><circle fill="rgba(255,255,255,0.02)" cx="80" cy="60" r="50"/></svg>');
+        background-size: 60px 60px;
+      }
+      .hero-content {
+        max-width: 800px;
+        margin: 0 auto;
+        text-align: center;
+        position: relative;
+        z-index: 2;
+      }
+      .badge-enterprise {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(4px);
+        padding: 0.5rem 1.2rem;
+        border-radius: 50px;
+        font-size: 0.8rem;
+        margin-bottom: 1.5rem;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        letter-spacing: 1px;
+      }
+      .hero h1 {
+        font-size: 3.5rem;
+        margin-bottom: 1rem;
+        font-weight: 800;
+        line-height: 1.2;
+      }
+      .hero .subtitle {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .cta-buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 0.9rem 2rem;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .btn-primary {
+        background: white;
+        color: var(--primary);
+      }
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+      .btn-secondary {
+        background: transparent;
+        color: white;
+        border: 2px solid white;
+      }
+      .btn-secondary:hover {
+        background: white;
+        color: var(--primary);
+      }
+      .btn-wa {
+        background: #25d366;
+        color: white;
+      }
+      .btn-wa:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+      }
+
+      /* Stats Bar */
+      .stats-bar {
+        background: white;
+        padding: 2rem;
+        box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.08);
+        margin-top: -2rem;
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 20px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 2rem;
+        text-align: center;
+        position: relative;
+        z-index: 5;
+      }
+      .stat-item h3 {
+        font-size: 2rem;
+        color: var(--accent);
+        margin-bottom: 0.25rem;
+        font-weight: 800;
+      }
+      .stat-item p {
+        color: #64748b;
+        font-size: 0.85rem;
+      }
+
+      /* Section Styles */
+      .section {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 4rem 2rem;
+      }
+      .section-title {
+        text-align: center;
+        margin-bottom: 3rem;
+      }
+      .section-title h2 {
+        font-size: 2.5rem;
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+        font-weight: 700;
+      }
+      .section-title p {
+        color: #64748b;
+        font-size: 1.1rem;
+      }
+      .section-badge-light {
+        display: inline-block;
+        background: rgba(0, 180, 216, 0.1);
+        color: var(--accent);
+        padding: 0.3rem 1rem;
+        border-radius: 50px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        letter-spacing: 1px;
+      }
+
+      /* Differentiators Grid */
+      .diff-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2rem;
+      }
+      .diff-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 24px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        transition: all 0.3s;
+        border: 1px solid #e2e8f0;
+        position: relative;
+        overflow: hidden;
+      }
+      .diff-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--gradient-accent);
+      }
+      .diff-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+        border-color: var(--accent);
+      }
+      .diff-card .icon {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+      }
+      .diff-card h3 {
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+        font-size: 1.3rem;
+      }
+      .diff-card p {
+        color: #64748b;
+        font-size: 0.9rem;
+      }
+      .diff-card .tag {
+        display: inline-block;
+        background: #e6f7ff;
+        color: var(--accent);
+        padding: 0.25rem 0.75rem;
+        border-radius: 50px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        margin-top: 0.8rem;
+      }
+
+      /* Portfolio Grid */
+      .portfolio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+      }
+      .portfolio-card {
+        background: white;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s;
+        border: 1px solid #e2e8f0;
+      }
+      .portfolio-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.15);
+        border-color: var(--accent);
+      }
+      .portfolio-image {
+        height: 180px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 3rem;
+        position: relative;
+        transition: 0.3s;
+      }
+      .portfolio-card:hover .portfolio-image {
+        transform: scale(1.02);
+      }
+      .portfolio-content {
+        padding: 1.5rem;
+      }
+      .portfolio-content h3 {
+        color: var(--primary);
+        margin-bottom: 0.5rem;
+        font-size: 1.25rem;
+      }
+      .portfolio-content p {
+        color: #64748b;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+      }
+      .tech-stack {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .tech-tag {
+        background: #f1f5f9;
+        color: var(--secondary);
+        padding: 0.25rem 0.75rem;
+        border-radius: 50px;
+        font-size: 0.7rem;
+        font-weight: 600;
+      }
+      .portfolio-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 1rem;
+        border-top: 1px solid #e2e8f0;
+      }
+      .status-badge {
+        background: var(--success);
+        color: white;
+        padding: 0.25rem 0.75rem;
+        border-radius: 50px;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .meta-left {
+        font-size: 0.75rem;
+        color: #94a3b8;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      /* Tech Stack Section */
+      .tech-categories {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 2rem;
+      }
+      .tech-category {
+        background: white;
+        padding: 2rem;
+        border-radius: 24px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+        border: 1px solid #e2e8f0;
+        transition: 0.2s;
+      }
+      .tech-category:hover {
+        border-color: var(--accent);
+      }
+      .tech-category h3 {
+        color: var(--primary);
+        margin-bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 1.2rem;
+      }
+      .tech-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .tech-item {
+        background: linear-gradient(135deg, #e6f7ff, #f0f9ff);
+        color: var(--secondary);
+        padding: 0.5rem 1rem;
+        border-radius: 12px;
+        font-weight: 600;
+        font-size: 0.8rem;
+      }
+
+      /* CTA Section */
+      .cta-section {
+        background: var(--gradient-1);
+        color: white;
+        text-align: center;
+        padding: 4rem 2rem;
+        border-radius: 32px;
+        margin: 2rem auto;
+        max-width: 1200px;
+      }
+      .cta-section h2 {
+        font-size: 2.2rem;
+        margin-bottom: 1rem;
+      }
+      .cta-section p {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+        opacity: 0.9;
+      }
+
+      /* Footer */
+      footer {
+        background: var(--dark);
+        color: #94a3b8;
+        text-align: center;
+        padding: 3rem 2rem;
+        margin-top: 0;
+      }
+
+      /* Fade Animation */
+      .fade {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+      .fade.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* Floating WhatsApp Button */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+        z-index: 999;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        border: none;
+      }
+      .whatsapp-float:hover {
+        transform: scale(1.08);
+        box-shadow: 0 15px 35px rgba(37, 211, 102, 0.5);
+      }
+      .whatsapp-icon {
+        font-size: 32px;
+        animation: whatsappPulse 2s infinite;
+      }
+      .pulse-ring {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        background: rgba(37, 211, 102, 0.4);
+        animation: pulseRing 1.8s ease-out infinite;
+        z-index: -1;
+      }
+      @keyframes pulseRing {
+        0% {
+          transform: scale(1);
+          opacity: 0.6;
+        }
+        100% {
+          transform: scale(1.5);
+          opacity: 0;
+        }
+      }
+      @keyframes whatsappPulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+      .whatsapp-tooltip {
+        position: absolute;
+        right: 70px;
+        background: white;
+        color: #1e293b;
+        padding: 10px 16px;
+        border-radius: 40px;
+        white-space: nowrap;
+        font-size: 14px;
+        font-weight: 600;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease;
+        font-family: "Inter", sans-serif;
+        pointer-events: none;
+      }
+      .whatsapp-tooltip::before {
+        content: "";
+        position: absolute;
+        right: -8px;
+        top: 50%;
+        transform: translateY(-50%);
+        border-width: 5px;
+        border-style: solid;
+        border-color: transparent transparent transparent white;
+      }
+      .whatsapp-tooltip small {
+        display: block;
+        font-size: 11px;
+        color: #64748b;
+        font-weight: normal;
+      }
+      .whatsapp-float:hover .whatsapp-tooltip {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(-5px);
+      }
+
+      /* Pricing Cards */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 28px;
+      }
+      .pricing-card {
+        background: white;
+        border-radius: 24px;
+        border: 1px solid #e2e8f0;
+        overflow: hidden;
+        position: relative;
+        transition: all 0.3s ease;
+      }
+      .pricing-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+      }
+
+      /* RESPONSIVE STYLES */
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 2rem;
+        }
+        .hero .subtitle {
+          font-size: 1rem;
+        }
+        .portfolio-grid {
+          grid-template-columns: 1fr;
+        }
+        .section-title h2 {
+          font-size: 1.8rem;
+        }
+        .stats-bar {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 1rem;
+          padding: 1.5rem;
+        }
+        .stat-item h3 {
+          font-size: 1.5rem;
+        }
+        .diff-grid {
+          grid-template-columns: 1fr;
+        }
+        .tech-categories {
+          grid-template-columns: 1fr;
+        }
+        .cta-section h2 {
+          font-size: 1.6rem;
+        }
+        .cta-buttons {
+          flex-direction: column;
+          align-items: center;
+        }
+        .btn {
+          width: 100%;
+          justify-content: center;
+        }
+        .pricing-grid {
+          grid-template-columns: 1fr;
+        }
+
+        /* Hide desktop nav, show hamburger */
+        .nav-links {
+          display: none;
+        }
+        .menu-toggle {
+          display: flex;
+        }
+        .nav-container {
+          padding: 0.8rem 1.5rem;
+        }
+        .logo {
+          font-size: 1.3rem;
+        }
+        .logo i {
+          font-size: 1.5rem;
+        }
+        .whatsapp-float {
+          width: 50px;
+          height: 50px;
+          bottom: 16px;
+          right: 16px;
+        }
+        .whatsapp-icon {
+          font-size: 26px;
+        }
+        .whatsapp-tooltip {
+          display: none;
+        }
+        .hero {
+          margin-top: 60px;
+          padding: 3rem 1.5rem;
+        }
+        .section {
+          padding: 3rem 1.5rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .stats-bar {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hero h1 {
+          font-size: 1.6rem;
+        }
+        .badge-enterprise {
+          font-size: 0.7rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="nav-container">
+        <a href="#" class="logo">
+          <i class="fas fa-cube"></i>
+          Arshakal Dev Studio
+        </a>
+
+        <!-- Desktop Navigation -->
+        <ul class="nav-links">
+          <li><a href="#why-me">Keunggulan</a></li>
+          <li><a href="#portfolio">Portofolio</a></li>
+          <li><a href="#tech">Teknologi</a></li>
+          <li><a href="#pricing">Paket</a></li>
+          <li><a href="#contact" class="btn-nav">Konsultasi</a></li>
+        </ul>
+
+        <!-- Mobile Hamburger Menu Button -->
+        <div class="menu-toggle" id="menuToggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Menu -->
+      <div class="mobile-nav" id="mobileNav">
+        <a href="#why-me" class="mobile-nav-link">Keunggulan</a>
+        <a href="#portfolio" class="mobile-nav-link">Portofolio</a>
+        <a href="#tech" class="mobile-nav-link">Teknologi</a>
+        <a href="#pricing" class="mobile-nav-link">Paket</a>
+        <a href="#contact" class="btn-nav-mobile mobile-nav-link">Konsultasi</a>
+      </div>
+      <div class="nav-overlay" id="navOverlay"></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="badge-enterprise">
+          <i class="fas fa-building"></i> Enterprise-Grade Development
+        </div>
+        <h1>
+          Website Bisnis yang <span style="color: #00b4d8">Powerful</span> &
+          Profesional
+        </h1>
+        <p class="subtitle">
+          Dari sistem akademik hingga rumah sakit—kami membangun solusi web yang
+          aman, scalable, dan siap menghandle pertumbuhan bisnis Anda.
+        </p>
+        <div class="cta-buttons">
+          <a href="#contact" class="btn btn-secondary"
+            ><i class="fas fa-headset"></i> Konsultasi Gratis</a
+          >
+          <a
+            href="https://wa.me/62895700941947?text=Halo%20saya%20tertarik%20dengan%20jasa%20pembuatan%20website"
+            target="_blank"
+            class="btn btn-wa"
+          >
+            <i class="fab fa-whatsapp"></i> Chat WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar fade">
+      <div class="stat-item">
+        <h3>99.9%</h3>
+        <p>Uptime Guarantee</p>
+      </div>
+      <div class="stat-item">
+        <h3>24/7</h3>
+        <p>Support Teknis</p>
+      </div>
+      <div class="stat-item">
+        <h3>50+</h3>
+        <p>Project Selesai</p>
+      </div>
+    </div>
+
+    <!-- Why Me Section -->
+    <section class="section" id="why-me">
+      <div class="section-title">
+        <span class="section-badge-light">KENAPA KAMI?</span>
+        <h2>Mengapa Memilih Arshakal Dev Studio?</h2>
+        <p>
+          Pengalaman enterprise kami menjadi keunggulan untuk website bisnis
+          Anda
+        </p>
+      </div>
+      <div class="diff-grid">
+        <div class="diff-card fade">
+          <div class="icon">🔒</div>
+          <h3>Security First</h3>
+          <p>
+            Pengalaman menangani data sensitif di RS dan SIAKAD membuat kami
+            menerapkan standar keamanan tinggi.
+          </p>
+          <span class="tag">Enterprise Security</span>
+        </div>
+        <div class="diff-card fade">
+          <div class="icon">⚡</div>
+          <h3>High Performance</h3>
+          <p>
+            Sistem dioptimasi untuk handle ribuan user simultan. Website loading
+            cepat meski traffic tinggi.
+          </p>
+          <span class="tag">Optimized Database</span>
+        </div>
+        <div class="diff-card fade">
+          <div class="icon">🎛️</div>
+          <h3>Custom Dashboard</h3>
+          <p>
+            Panel admin lengkap untuk mengelola konten, data, dan analitik
+            bisnis Anda.
+          </p>
+          <span class="tag">Admin System</span>
+        </div>
+        <div class="diff-card fade">
+          <div class="icon">📈</div>
+          <h3>Scalable Architecture</h3>
+          <p>
+            Arsitektur siap scale-up. Dari company profile hingga sistem ERP,
+            semua bisa dikembangkan.
+          </p>
+          <span class="tag">Future-Proof</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section
+      class="section"
+      id="portfolio"
+      style="background: #f8fafc; border-radius: 48px; margin: 0 auto 2rem"
+    >
+      <div class="section-title">
+        <span class="section-badge-light">PORTOFOLIO</span>
+        <h2>Proyek Unggulan</h2>
+        <p>Contoh proyek yang bisa kami bangun untuk bisnis Anda</p>
+      </div>
+      <div class="portfolio-grid">
+        <div class="portfolio-card fade">
+          <div class="portfolio-image">💍</div>
+          <div class="portfolio-content">
+            <h3>Undangan Digital Wedding</h3>
+            <p>
+              Website undangan digital dengan RSVP, galeri foto, dan musik
+              background.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag">Laravel</span>
+              <span class="tech-tag">Tailwind</span>
+              <span class="tech-tag">MySQL</span>
+            </div>
+            <div class="portfolio-meta">
+              <div class="meta-left">
+                <i class="fas fa-chart-line"></i> Live: 1 Demo
+              </div>
+              <div class="demo-buttons">
+                <a href="weding.html" class="status-badge" target="_blank"
+                  >Demo</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-card fade">
+          <div class="portfolio-image">💈</div>
+          <div class="portfolio-content">
+            <h3>Barbershop Website</h3>
+            <p>Website barbershop dengan booking online dan katalog layanan.</p>
+            <div class="tech-stack">
+              <span class="tech-tag">PHP</span>
+              <span class="tech-tag">CodeIgniter</span>
+              <span class="tech-tag">Bootstrap</span>
+            </div>
+            <div class="portfolio-meta">
+              <div class="meta-left">
+                <i class="fas fa-chart-line"></i> Live: 1 Demo
+              </div>
+              <div class="demo-buttons">
+                <a href="barbershop.html" class="status-badge" target="_blank"
+                  >Demo</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-card fade">
+          <div class="portfolio-image">🏥</div>
+          <div class="portfolio-content">
+            <h3>Klinik & RME System</h3>
+            <p>
+              Sistem rekam medis elektronik dengan manajemen pasien dan dokter.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag">Laravel</span>
+              <span class="tech-tag">Next.js</span>
+              <span class="tech-tag">PostgreSQL</span>
+            </div>
+            <div class="portfolio-meta">
+              <div class="meta-left">
+                <i class="fas fa-chart-line"></i> Live: 1 Demo
+              </div>
+              <div class="demo-buttons">
+                <a href="klinik.html" class="status-badge" target="_blank"
+                  >Enterprise</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-card fade">
+          <div class="portfolio-image">🎓</div>
+          <div class="portfolio-content">
+            <h3>SIAKAD System</h3>
+            <p>Sistem akademik untuk manajemen KRS, KHS, dan data mahasiswa.</p>
+            <div class="tech-stack">
+              <span class="tech-tag">Next.js</span>
+              <span class="tech-tag">Tailwind</span>
+              <span class="tech-tag">Node.js</span>
+            </div>
+            <div class="portfolio-meta">
+              <div class="meta-left">
+                <i class="fas fa-chart-line"></i> Live: 1 Demo
+              </div>
+              <div class="demo-buttons">
+                <a href="#" class="status-badge" target="_blank">Enterprise</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-card fade">
+          <div class="portfolio-image">🏢</div>
+          <div class="portfolio-content">
+            <h3>Agency / Company Profile</h3>
+            <p>
+              Website company profile modern untuk branding bisnis dan jasa.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag">Laravel</span>
+              <span class="tech-tag">Bootstrap</span>
+            </div>
+            <div class="portfolio-meta">
+              <div class="meta-left">
+                <i class="fas fa-chart-line"></i> Live: 2 Demo
+              </div>
+              <div class="demo-buttons">
+                <a href="agency.html" class="status-badge" target="_blank"
+                  >Demo 1</a
+                >
+                <a href="company.html" class="status-badge" target="_blank"
+                  >Demo 2</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="portfolio-card fade">
+          <div class="portfolio-image">☕</div>
+          <div class="portfolio-content">
+            <h3>Cafe & Coffee Shop</h3>
+            <p>
+              Website cafe dengan menu digital, galeri, dan integrasi WhatsApp
+              order.
+            </p>
+            <div class="tech-stack">
+              <span class="tech-tag">PHP</span>
+              <span class="tech-tag">MySQL</span>
+            </div>
+            <div class="portfolio-meta">
+              <div class="meta-left">
+                <i class="fas fa-chart-line"></i> Live: 1 Demo
+              </div>
+              <div class="demo-buttons">
+                <a href="cafe.html" class="status-badge" target="_blank"
+                  >Demo</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        class="pricing-note"
+        style="
+          text-align: center;
+          margin-top: 2rem;
+          background: #e6f7ff;
+          padding: 1rem;
+          border-radius: 60px;
+        "
+      >
+        <p>
+          💡 Semua contoh portofolio dapat
+          <strong>di-custom sesuai kebutuhan bisnis Anda</strong> (desain,
+          fitur, dan konten bisa disesuaikan).
+        </p>
+      </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="section" id="pricing">
+      <div class="section-title">
+        <span class="section-badge-light">PAKET HEMAT</span>
+        <h2>Paket Website Bisnis</h2>
+        <p>Pilih sesuai kebutuhan dan skala bisnis Anda</p>
+      </div>
+      <div class="pricing-grid">
+        <!-- BASIC -->
+        <div class="pricing-card">
+          <div
+            class="card-badge"
+            style="
+              position: absolute;
+              top: 16px;
+              right: 20px;
+              background: #cbd5e1;
+              padding: 4px 12px;
+              border-radius: 30px;
+              font-size: 0.7rem;
+            "
+          >
+            TERMURAH
+          </div>
+          <div
+            class="card-header"
+            style="text-align: center; padding: 32px 24px 16px"
+          >
+            <div
+              class="card-icon"
+              style="
+                width: 70px;
+                height: 70px;
+                background: #f1f5f9;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 20px;
+              "
+            >
+              <i
+                class="fas fa-rocket"
+                style="font-size: 2rem; color: #3b82f6"
+              ></i>
+            </div>
+            <h3 style="font-size: 1.5rem">Basic Landing Page</h3>
+            <p style="color: #64748b">Cocok untuk promosi sederhana</p>
+          </div>
+          <div
+            class="card-price"
+            style="
+              text-align: center;
+              padding: 16px;
+              background: #fafcff;
+              border-top: 1px solid #f1f5f9;
+              border-bottom: 1px solid #f1f5f9;
+            "
+          >
+            <span class="currency" style="font-size: 1.2rem">Rp</span>
+            <span class="amount" style="font-size: 2.5rem; font-weight: 800"
+              >500</span
+            >
+            <span class="period" style="font-size: 1rem">.000</span>
+          </div>
+          <div class="card-features" style="padding: 24px">
+            <ul style="list-style: none">
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i> 1
+                Halaman Profesional
+              </li>
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i>
+                Template Siap Pakai
+              </li>
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i>
+                Mobile Friendly
+              </li>
+              <li
+                style="padding: 8px 0; display: flex; gap: 10px; color: #a0aec0"
+              >
+                <i class="fas fa-minus-circle" style="color: #cbd5e1"></i> Tanpa
+                Custom Design
+              </li>
+            </ul>
+          </div>
+          <div
+            class="card-footer"
+            style="padding: 0 24px 32px; text-align: center"
+          >
+            <small style="color: #94a3b8">*Termasuk 1x revisi minor</small>
+          </div>
+        </div>
+
+        <!-- STARTER - POPULAR -->
+        <div
+          class="pricing-card"
+          style="
+            background: linear-gradient(145deg, #ffffff, #fffbef);
+            border: 2px solid #fbbf24;
+          "
+        >
+          <div
+            class="card-badge pop"
+            style="
+              position: absolute;
+              top: 16px;
+              right: 20px;
+              background: #fbbf24;
+              color: #78350f;
+              padding: 4px 12px;
+              border-radius: 30px;
+              font-size: 0.7rem;
+            "
+          >
+            ⭐ PALING LARIS
+          </div>
+          <div
+            class="card-header"
+            style="text-align: center; padding: 32px 24px 16px"
+          >
+            <div
+              class="card-icon"
+              style="
+                width: 70px;
+                height: 70px;
+                background: #fef3c7;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 20px;
+              "
+            >
+              <i
+                class="fas fa-store"
+                style="font-size: 2rem; color: #d97706"
+              ></i>
+            </div>
+            <h3 style="font-size: 1.5rem">Starter</h3>
+            <p style="color: #64748b">Solusi untuk UMKM & usaha kecil</p>
+          </div>
+          <div
+            class="card-price"
+            style="text-align: center; padding: 16px; background: #fafcff"
+          >
+            <span class="currency" style="font-size: 1.2rem">Rp</span>
+            <span class="amount" style="font-size: 2.5rem; font-weight: 800"
+              >1.5</span
+            >
+            <span class="period" style="font-size: 1rem">Juta</span>
+          </div>
+          <div class="card-features" style="padding: 24px">
+            <ul style="list-style: none">
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i> 3
+                Halaman (Home, Tentang, Kontak)
+              </li>
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i>
+                Domain + Hosting 1 tahun
+              </li>
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i>
+                Garansi 5x revisi
+              </li>
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i> Free
+                SSL & Keamanan
+              </li>
+            </ul>
+          </div>
+          <div
+            class="card-footer"
+            style="padding: 0 24px 32px; text-align: center"
+          >
+            <small style="color: #94a3b8">Gratis konsultasi 30 menit</small>
+          </div>
+        </div>
+
+        <!-- PROFESSIONAL -->
+        <div
+          class="pricing-card"
+          style="
+            background: linear-gradient(145deg, #ffffff, #eff6ff);
+            border: 2px solid #3b82f6;
+          "
+        >
+          <div
+            class="card-badge pro"
+            style="
+              position: absolute;
+              top: 16px;
+              right: 20px;
+              background: #3b82f6;
+              color: white;
+              padding: 4px 12px;
+              border-radius: 30px;
+              font-size: 0.7rem;
+            "
+          >
+            🔥 REKOMENDASI
+          </div>
+          <div
+            class="card-header"
+            style="text-align: center; padding: 32px 24px 16px"
+          >
+            <div
+              class="card-icon"
+              style="
+                width: 70px;
+                height: 70px;
+                background: #dbeafe;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 20px;
+              "
+            >
+              <i
+                class="fas fa-crown"
+                style="font-size: 2rem; color: #2563eb"
+              ></i>
+            </div>
+            <h3 style="font-size: 1.5rem">Professional ⭐</h3>
+            <p style="color: #64748b">Paling banyak dipilih perusahaan</p>
+          </div>
+          <div
+            class="card-price"
+            style="text-align: center; padding: 16px; background: #fafcff"
+          >
+            <span class="currency" style="font-size: 1.2rem">Rp</span>
+            <span class="amount" style="font-size: 2.5rem; font-weight: 800"
+              >3</span
+            >
+            <span class="period" style="font-size: 1rem">Juta</span>
+          </div>
+          <div class="card-features" style="padding: 24px">
+            <ul style="list-style: none">
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i> 5–7
+                Halaman Lengkap
+              </li>
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i> SEO
+                Basic & Optimasi Speed
+              </li>
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i>
+                Desain Custom Premium
+              </li>
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i>
+                Unlimited Revisi (1 bulan)
+              </li>
+            </ul>
+          </div>
+          <div
+            class="card-footer"
+            style="padding: 0 24px 32px; text-align: center"
+          >
+            <small style="color: #94a3b8">Bonus: 1 Artikel SEO</small>
+          </div>
+        </div>
+
+        <!-- BUSINESS -->
+        <div class="pricing-card">
+          <div
+            class="card-badge"
+            style="
+              position: absolute;
+              top: 16px;
+              right: 20px;
+              background: #cbd5e1;
+              padding: 4px 12px;
+              border-radius: 30px;
+              font-size: 0.7rem;
+            "
+          >
+            PREMIUM
+          </div>
+          <div
+            class="card-header"
+            style="text-align: center; padding: 32px 24px 16px"
+          >
+            <div
+              class="card-icon"
+              style="
+                width: 70px;
+                height: 70px;
+                background: #f1f5f9;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 0 auto 20px;
+              "
+            >
+              <i
+                class="fas fa-building"
+                style="font-size: 2rem; color: #3b82f6"
+              ></i>
+            </div>
+            <h3 style="font-size: 1.5rem">Business</h3>
+            <p style="color: #64748b">Custom sistem enterprise</p>
+          </div>
+          <div
+            class="card-price"
+            style="text-align: center; padding: 16px; background: #fafcff"
+          >
+            <span class="currency" style="font-size: 1rem">Start</span>
+            <span class="amount" style="font-size: 2.5rem; font-weight: 800"
+              >6</span
+            >
+            <span class="period" style="font-size: 1rem">Juta+</span>
+          </div>
+          <div class="card-features" style="padding: 24px">
+            <ul style="list-style: none">
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i> Admin
+                Panel / Dashboard
+              </li>
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i> Fitur
+                Custom (sesuai req)
+              </li>
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i>
+                Integrasi Payment Gateway
+              </li>
+              <li style="padding: 8px 0; display: flex; gap: 10px">
+                <i class="fas fa-check-circle" style="color: #10b981"></i>
+                Maintenance 6 bulan
+              </li>
+            </ul>
+          </div>
+          <div
+            class="card-footer"
+            style="padding: 0 24px 32px; text-align: center"
+          >
+            <small style="color: #94a3b8">Custom quote sesuai kebutuhan</small>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="pricing-note"
+        style="
+          text-align: center;
+          margin-top: 2rem;
+          background: #e6f7ff;
+          padding: 1rem;
+          border-radius: 60px;
+        "
+      >
+        <i class="fas fa-gift"></i>
+        <p style="display: inline; margin-left: 8px">
+          🎁 Semua paket sudah termasuk <strong>FREE Hosting 1 Tahun</strong> +
+          <strong>Domain Gratis</strong> (hemat biaya di awal). *Harga belum
+          termasuk PPN 11%.
+        </p>
+      </div>
+    </section>
+
+    <!-- Tech Stack Section -->
+    <section
+      class="section"
+      id="tech"
+      style="background: #f8fafc; border-radius: 48px; margin: 0 auto 2rem"
+    >
+      <div class="section-title">
+        <span class="section-badge-light">TEKNOLOGI</span>
+        <h2>Yang Kami Kuasai</h2>
+        <p>Stack teknologi modern untuk kebutuhan bisnis Anda</p>
+      </div>
+      <div class="tech-categories">
+        <div class="tech-category fade">
+          <h3><i class="fas fa-palette"></i> Frontend</h3>
+          <div class="tech-list">
+            <span class="tech-item">Next.js</span
+            ><span class="tech-item">TypeScript</span>
+            <span class="tech-item">Tailwind CSS</span
+            ><span class="tech-item">Bootstrap</span>
+          </div>
+        </div>
+        <div class="tech-category fade">
+          <h3><i class="fas fa-server"></i> Backend</h3>
+          <div class="tech-list">
+            <span class="tech-item">Laravel</span
+            ><span class="tech-item">PHP</span>
+            <span class="tech-item">CodeIgniter</span
+            ><span class="tech-item">Node.js</span>
+          </div>
+        </div>
+        <div class="tech-category fade">
+          <h3><i class="fas fa-mobile-alt"></i> Mobile & Desktop</h3>
+          <div class="tech-list">
+            <span class="tech-item">Flutter</span
+            ><span class="tech-item">VB.NET</span>
+          </div>
+        </div>
+        <div class="tech-category fade">
+          <h3><i class="fas fa-database"></i> Database</h3>
+          <div class="tech-list">
+            <span class="tech-item">SQL Server</span
+            ><span class="tech-item">MySQL</span>
+            <span class="tech-item">PostgreSQL</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Floating WhatsApp -->
+    <a
+      href="https://wa.me/62895700941947?text=Halo%20saya%20tertarik%20dengan%20jasa%20pembuatan%20website%20dari%20Arshakal%20Dev%20Studio"
+      target="_blank"
+      class="whatsapp-float"
+      aria-label="Chat via WhatsApp"
+    >
+      <div class="whatsapp-icon">
+        <i class="fab fa-whatsapp"></i>
+      </div>
+      <div class="whatsapp-tooltip">
+        <span>Konsultasi Gratis</span>
+        <small>Chat via WhatsApp</small>
+      </div>
+      <div class="pulse-ring"></div>
+    </a>
+
+    <!-- CTA Section -->
+    <section class="cta-section" id="contact">
+      <h2>Siap Membangun Website Bisnis Anda?</h2>
+      <p>
+        Konsultasi gratis untuk diskusi kebutuhan teknis dan estimasi biaya
+        proyek Anda.
+      </p>
+      <div class="cta-buttons">
+        <a
+          href="https://wa.me/62895700941947?text=Halo%20saya%20tertarik%20dengan%20jasa%20pembuatan%20website"
+          target="_blank"
+          class="btn btn-wa"
+          style="
+            background: #25d366;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+          "
+        >
+          <i class="fab fa-whatsapp"></i> Chat via WhatsApp
+        </a>
+        <a
+          href="#"
+          class="btn btn-secondary"
+          style="background: white; color: var(--primary); border: none"
+          >Hubungi Kami</a
+        >
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 Arshakal Dev Studio — Web Developer & Enterprise Solutions</p>
+      <p style="margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.7">
+        Spesialis: Website Bisnis | Sistem Akademik | Rumah Sakit | Custom ERP
+      </p>
+    </footer>
+
+    <script>
+      // Mobile Menu Toggle
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileNav = document.getElementById("mobileNav");
+      const navOverlay = document.getElementById("navOverlay");
+
+      function closeMobileMenu() {
+        menuToggle.classList.remove("active");
+        mobileNav.classList.remove("active");
+        navOverlay.classList.remove("active");
+        document.body.style.overflow = "";
+      }
+
+      function openMobileMenu() {
+        menuToggle.classList.add("active");
+        mobileNav.classList.add("active");
+        navOverlay.classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+
+      menuToggle.addEventListener("click", () => {
+        if (mobileNav.classList.contains("active")) {
+          closeMobileMenu();
+        } else {
+          openMobileMenu();
+        }
+      });
+
+      navOverlay.addEventListener("click", closeMobileMenu);
+
+      // Close mobile menu when clicking a link
+      document.querySelectorAll(".mobile-nav-link").forEach((link) => {
+        link.addEventListener("click", (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute("href");
+          if (targetId && targetId !== "#") {
+            const target = document.querySelector(targetId);
+            if (target) {
+              closeMobileMenu();
+              setTimeout(() => {
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+              }, 300);
+            }
+          }
+        });
+      });
+
+      // Fade Animation on Scroll
+      const fadeElements = document.querySelectorAll(".fade");
+      function checkFade() {
+        fadeElements.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          if (rect.top < window.innerHeight - 70) {
+            el.classList.add("show");
+          }
+        });
+      }
+      window.addEventListener("scroll", checkFade);
+      window.addEventListener("resize", checkFade);
+      checkFade();
+
+      // Navbar scroll effect
+      const nav = document.querySelector("nav");
+      window.addEventListener("scroll", () => {
+        if (window.scrollY > 50) {
+          nav.style.background = "rgba(255, 255, 255, 0.98)";
+          nav.style.boxShadow = "0 4px 20px rgba(0, 0, 0, 0.05)";
+        } else {
+          nav.style.background = "rgba(255, 255, 255, 0.95)";
+          nav.style.boxShadow = "none";
+        }
+      });
+
+      // Smooth scroll for desktop nav links
+      document
+        .querySelectorAll(
+          '.nav-links a[href^="#"], .btn-nav[href^="#"], .btn-secondary[href^="#"]'
+        )
+        .forEach((anchor) => {
+          anchor.addEventListener("click", function (e) {
+            const targetId = this.getAttribute("href");
+            if (
+              targetId &&
+              targetId !== "#" &&
+              targetId !== "javascript:void(0)"
+            ) {
+              const target = document.querySelector(targetId);
+              if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }
+          });
+        });
+    </script>
+  </body>
+</html>
